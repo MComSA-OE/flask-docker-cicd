@@ -1,0 +1,14 @@
+# Keep the build context small and the image free of dev files
+.git
+.github
+tests
+__pycache__
+*.pyc
+.venv
+.pytest_cache
+.ruff_cache
+requirements-dev.txt
+pytest.ini
+docker-compose.yml
+README.md
+LICENSE
