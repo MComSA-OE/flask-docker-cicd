@@ -3,12 +3,12 @@
 import os
 import platform
 import socket
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from flask import Flask, jsonify
 
 APP_VERSION = os.getenv("APP_VERSION", "dev")
-START_TIME = datetime.now(timezone.utc)
+START_TIME = datetime.now(UTC)
 
 
 def create_app() -> Flask:
@@ -30,7 +30,7 @@ def create_app() -> Flask:
 
     @app.get("/info")
     def info():
-        uptime = datetime.now(timezone.utc) - START_TIME
+        uptime = datetime.now(UTC) - START_TIME
         return jsonify(
             version=APP_VERSION,
             hostname=socket.gethostname(),
